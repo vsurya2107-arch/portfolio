@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Download } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import HeroVisual from './HeroVisual';
 import { personalData } from '../data/portfolioData';
@@ -88,11 +88,12 @@ export default function Hero() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="GO"
-                    className="inline-flex items-center space-x-2 bg-[#0A66C2] hover:bg-[#004182] text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors"
+                    className="group inline-flex items-center space-x-2 bg-[#0A66C2] hover:bg-[#004182] text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors"
                     aria-label="Click to view my LinkedIn activity"
                   >
                     <LinkedinIcon className="w-3.5 h-3.5 shrink-0" />
                     <span className="whitespace-nowrap">View My Activity</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 </div>
               </div>
