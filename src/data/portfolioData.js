@@ -1,4 +1,3 @@
-import homiqImg from '../assets/HOMIQ_ From Plot to Home (1).png';
 import pasumaiImg from '../assets/PASUMAI Smart Farming Showcase.png';
 import muleAccountImg from '../assets/Mule Account Detection Dashboard.png';
 import aiSignLanguageImg from '../assets/AI Sign Language Translation System.png';
@@ -100,102 +99,8 @@ export const skillsData = {
 
 export const mainProjects = [
   {
-    id: "homiq",
-    number: "01",
-    title: "HOMIQ",
-    subtitle: "Smart Digital Platform for Home Construction",
-    category: "Flagship MERN & AI Platform",
-    flagship: true,
-    description: "HOMIQ is a digital platform engineered to unify and streamline the home construction lifecycle.\nIt connects homeowners directly with civil engineers, contractors, and material suppliers while offering smart digital tools for planning, cost estimation, and layout visualization.",
-    problem: "Homeowners struggle with fragmented communication, opaque cost estimates, and lack of visual layout clarity when coordinating home construction with civil engineers and suppliers.",
-    contribution: "Engineered key full-stack modules including homeowner-engineer matchmaking workflows, dynamic material cost calculation logic, MongoDB schemas, RESTful API endpoints, and AI layout planning integration.",
-    keyFeatures: [
-      "Homeowner & Civil Engineer Matchmaking Portal",
-      "Dynamic Construction Cost & Material Quantity Estimator",
-      "AI-Assisted Layout & Planning Suggestions Engine",
-      "2D Floor Plan & 3D Visualization Preview Module"
-    ],
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "JavaScript", "AI Integration"],
-    engineeringHighlights: ["MERN Stack", "RESTful APIs", "MongoDB Schemas", "JWT Authentication", "AI Integration", "Responsive UI"],
-    outcome: "Created a unified digital construction management platform that replaces fragmented offline processes with transparent project coordination, engineer matching, and cost control.",
-    github: null,
-    live: null,
-    featured: true,
-    visualType: "construction",
-    image: homiqImg,
-    caseStudy: {
-      buttonLabel: "EXPLORE HOMIQ CASE STUDY",
-      badgeLabel: "TECHNICAL CASE STUDY // HOMIQ",
-      badgeTag: "FULL-STACK MERN + AI",
-      problemStatement: "Home construction in developing urban regions is heavily fragmented. Homeowners face non-transparent material pricing, difficulty finding verified civil engineers, and lack visual layout clarity before committing capital.",
-      solution: "HOMIQ provides an integrated web platform connecting homeowners directly with verified civil engineers and suppliers. The system embeds AI-assisted layout suggestions, dynamic cost estimation logic, and visual 2D/3D floor plan previews.",
-      myContribution: [
-        { area: "Frontend Development", detail: "Built modular React components for interactive project dashboards, engineer directory filtering, and dynamic calculator interfaces." },
-        { area: "Backend / API Development", detail: "Developed RESTful Express.js API endpoints for user registration, engineer queries, quote creation, and project status updates." },
-        { area: "Database Implementation", detail: "Designed MongoDB document models for Users, Projects, Quotations, and Architectural Specs with indexed lookup fields." },
-        { area: "Authentication & Security", detail: "Implemented JWT token authentication and role-based route middleware separating Homeowner, Engineer, and Contractor access." },
-        { area: "AI Integration", detail: "Connected AI prompt handling services that return structured room layout suggestions based on user spatial inputs." },
-        { area: "Cost Estimation Engine", detail: "Engineered client and server-side calculation logic for estimating construction material quantities and budgetary breakdowns from user spatial inputs." }
-      ],
-      architecture: {
-        flow: [
-          { step: "Frontend SPA", desc: "React.js client application rendering dynamic forms, dashboards, and visual preview components." },
-          { step: "API / Backend Server", desc: "Node.js & Express.js REST API layer with request validation middleware and business logic routing." },
-          { step: "Database Layer", desc: "MongoDB document store managing collections for users, projects, quotes, and structural configurations." },
-          { step: "Services & Integrations", desc: "JWT session authentication middleware and external AI service endpoints for smart spatial planning." }
-        ]
-      },
-      apiFlow: [
-        { step: "1. User Action", detail: "Homeowner enters plot dimensions, room counts, and budget parameters on React UI." },
-        { step: "2. Frontend Dispatch", detail: "React component validates inputs and dispatches HTTP POST request to API endpoint." },
-        { step: "3. API Endpoint", detail: "Express route handler receives authenticated estimation request with Bearer JWT token." },
-        { step: "4. Business Logic", detail: "Express controller validates token role, executes cost algorithm, and formats spatial prompt for AI engine." },
-        { step: "5. Database & AI Services", detail: "Database queries rate benchmarks; AI service generates spatial room recommendations." },
-        { step: "6. JSON Response", detail: "Backend sends structured JSON payload containing itemized cost estimates and layout recommendations." },
-        { step: "7. UI Render", detail: "React updates state and renders interactive cost breakdown tables and 2D floor plan preview cards." }
-      ],
-      database: {
-        technology: "MongoDB (NoSQL Document Store)",
-        ormLayer: "Mongoose ODM / Native Drivers",
-        models: [
-          { name: "Users", fields: "Authentication credentials, user roles (homeowner/engineer/contractor), profile details, and verification status" },
-          { name: "Projects", fields: "Homeowner metadata, plot parameters, target budget range, and lifecycle status flags" },
-          { name: "Quotations", fields: "Project references, engineer quotes, material/labor breakdown structures, and approval tracking" },
-          { name: "FloorPlans", fields: "Spatial dimensions, room configuration parameters, layout data structure, and preview references" }
-        ]
-      },
-      authentication: {
-        provider: "JWT (JSON Web Tokens) & bcrypt.js",
-        protectedRoutes: "Express authorization middleware guarding project submission, quotation approvals, and engineer dashboard endpoints.",
-        userSession: "Stateless token-based authentication with user claims transmitted via HTTP Authorization headers.",
-        roleBasedAccess: "Role middleware enforcing explicit access boundaries for Homeowner, Civil Engineer, and Contractor actions."
-      },
-      aiIntegration: {
-        purpose: "Assists homeowners with preliminary spatial room planning, structural feasibility, and material quantity recommendations.",
-        flow: "User Spatial Input → Backend AI Service Handler → Prompt Evaluation → Structured JSON Payload → React Floorplan Preview.",
-        wording: "Structured prompt parameter evaluation generating room spatial distributions and preliminary construction material estimates."
-      },
-      engineeringDecisionsList: [
-        {
-          challenge: "Managing multi-role project workflow transitions between homeowners, civil engineers, and material suppliers.",
-          decision: "Architected a centralized MongoDB project document model with explicit state-machine status transition logic.",
-          implementation: "Implemented Express route middleware that validates user role permissions and project state before permitting status updates.",
-          result: "Prevented invalid state jumps, ensured strict access control, and provided clear project tracking across all user roles."
-        },
-        {
-          challenge: "Synchronizing dynamic cost calculations across varying material rates without causing UI latency.",
-          decision: "Divided calculation logic into responsive client-side preview interfaces backed by server-validated rate schemas.",
-          implementation: "Used memoized React custom hooks for instant UI updates, validating final estimates via Express API endpoints.",
-          result: "Delivered instant visual feedback to users while maintaining accurate, server-validated cost records."
-        }
-      ],
-      futureImprovements: "Integration of real-time WebSocket chat messaging between homeowners and engineers, along with WebGL 3D layout rendering.",
-      confidentialityNotice: "Note: Architecture diagrams, database abstractions, and workflows presented in this case study are high-level conceptual overviews prepared for portfolio demonstration purposes. Proprietary implementation details remain confidential."
-    }
-  },
-  {
     id: "pasumai",
-    number: "02",
+    number: "01",
     title: "PASUMAI",
     subtitle: "Crop Disease & Pest Management System",
     category: "AgTech & Machine Learning",
@@ -249,7 +154,7 @@ export const mainProjects = [
   },
   {
     id: "mule-account",
-    number: "03",
+    number: "02",
     title: "Mule Account Detection System",
     subtitle: "Fraud Prevention & Behavioral Analysis",
     category: "Cybersecurity & Analytics",
@@ -303,7 +208,7 @@ export const mainProjects = [
   },
   {
     id: "ai-sign-language",
-    number: "04",
+    number: "03",
     title: "AI Sign Language Translation",
     subtitle: "Real-Time Machine Learning Gesture Translator",
     category: "AI & Web Technologies",
@@ -357,7 +262,7 @@ export const mainProjects = [
   },
   {
     id: "ecommerce",
-    number: "05",
+    number: "04",
     title: "E-Commerce Website",
     subtitle: "Full-Stack Online Shopping & Authentication System",
     category: "Full-Stack Web Application",

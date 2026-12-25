@@ -32,7 +32,7 @@ export default function FeaturedProjects() {
         <div className="space-y-16 sm:space-y-20">
           {mainProjects.map((project, index) => {
             const isEven = index % 2 === 0;
-            const isFlagship = project.flagship || project.id === 'homiq';
+            const isFlagship = project.flagship;
 
             return (
               <motion.div
