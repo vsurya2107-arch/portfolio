@@ -1,10 +1,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layout, Server, Database, ShieldCheck, Sparkles, Code } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { servicesData } from '../data/portfolioData';
 
 export default function Services() {
-  const serviceIcons = [Layout, Code, Server, Database, ShieldCheck, Sparkles];
+  const serviceIcons = [
+    'flat-color-icons:template',
+    'flat-color-icons:multiple-devices',
+    'fluent-color:data-area-24',
+    'fluent-color:bot-sparkle-24',
+    'fluent-color:shield-checkmark-24',
+    'fluent-color:design-ideas-24'
+  ];
 
   return (
     <section className="py-20 sm:py-28 bg-white border-t border-zinc-200/80 text-zinc-950 relative">
@@ -30,7 +37,7 @@ export default function Services() {
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {servicesData.map((service, idx) => {
-            const IconComp = serviceIcons[idx % serviceIcons.length];
+            const iconName = serviceIcons[idx % serviceIcons.length];
             return (
               <motion.div
                 key={idx}
@@ -41,8 +48,8 @@ export default function Services() {
                 className="bg-zinc-50 rounded-2xl p-6 border border-zinc-200/80 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-white border border-zinc-200/80 text-zinc-900 flex items-center justify-center mb-5">
-                    <IconComp className="w-5 h-5 text-[#FF0033]" />
+                  <div className="w-11 h-11 rounded-xl bg-white border border-zinc-200/80 flex items-center justify-center mb-5 shadow-xs">
+                    <Icon icon={iconName} className="w-6 h-6" />
                   </div>
                   <h3 className="text-base font-bold text-zinc-950 mb-2">
                     {service.title}

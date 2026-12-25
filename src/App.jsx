@@ -103,7 +103,11 @@ export default function App() {
       <CustomCursor />
 
       {/* Global Navigation Header */}
-      <Navbar activeSection={activeSection} />
+      <Navbar
+        activeSection={activeSection}
+        isDetailView={Boolean(detailView)}
+        onBack={closeDetail}
+      />
 
       {/* Main Content or Dedicated Detail Page */}
       {detailView ? (

@@ -21,13 +21,13 @@ export default function DetailPage({ type, item, onBack }) {
     : `${item.category}${item.number ? ` // ${item.number}` : ''}`;
 
   return (
-    <section className="min-h-[85vh] bg-white text-zinc-950 pt-24 sm:pt-28 pb-20 sm:pb-28">
+    <section className="min-h-[85vh] bg-white text-zinc-950 pt-20 sm:pt-24 md:pt-28 pb-20 sm:pb-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Back Button */}
+        {/* Desktop Back Button (mobile uses fixed top bar) */}
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-zinc-600 hover:text-[#FF0033] transition-colors mb-8 cursor-pointer group"
+          className="hidden md:inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-zinc-600 hover:text-[#FF0033] transition-colors mb-8 cursor-pointer group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           <span>Back to Portfolio</span>

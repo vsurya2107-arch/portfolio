@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Download } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ArrowLeft, Download } from 'lucide-react';
 import { personalData } from '../data/portfolioData';
 
-export default function Navbar({ activeSection = "hero" }) {
+export default function Navbar({ activeSection = "hero", isDetailView = false, onBack }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -66,12 +66,25 @@ export default function Navbar({ activeSection = "hero" }) {
 
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled || isMobileMenuOpen
+          isScrolled || isMobileMenuOpen || isDetailView
             ? 'py-3 bg-white/95 backdrop-blur-md border-b border-zinc-200/80 shadow-xs'
             : 'py-5 bg-transparent'
         }`}
       >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between md:justify-end">
+        {/* Mobile Fixed Back to Portfolio Button (only when viewing a detail page) */}
+        {isDetailView ? (
+          <button
+            type="button"
+            onClick={onBack}
+            className="md:hidden inline-flex items-center space-x-2 py-1.5 text-sm font-bold text-zinc-900 hover:text-[#FF0033] transition-colors cursor-pointer group"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#FF0033] group-hover:-translate-x-0.5 transition-transform" />
+            <span>Back to Portfolio</span>
+          </button>
+        ) : (
+          <div className="md:hidden" />
+        )}
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-2">
           <div className="flex items-center space-x-1 bg-zinc-100/90 p-1.5 rounded-full border border-zinc-200/80 backdrop-blur-md">
@@ -114,16 +127,18 @@ export default function Navbar({ activeSection = "hero" }) {
           </a>
         </nav>
 
-        {/* Mobile Menu Toggle Button */}
-        <button
-          type="button"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2.5 text-zinc-900 focus:outline-none rounded-xl hover:bg-zinc-100 cursor-pointer"
-          aria-label="Toggle navigation menu"
-          aria-expanded={isMobileMenuOpen}
-        >
-          {isMobileMenuOpen ? <X className="w-6 h-6 text-[#FF0033]" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Menu Toggle Button (hidden on detail view) */}
+        {!isDetailView && (
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden p-2.5 text-zinc-900 focus:outline-none rounded-xl hover:bg-zinc-100 cursor-pointer"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMobileMenuOpen}
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6 text-[#FF0033]" /> : <Menu className="w-6 h-6" />}
+          </button>
+        )}
       </div>
 
       {/* Mobile Drawer Navigation */}

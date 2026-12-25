@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, Send, ArrowUpRight, CheckCircle, Copy, Loader2, AlertCircle } from 'lucide-react';
+import { Send, ArrowUpRight, CheckCircle, Copy, Loader2, AlertCircle } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { personalData } from '../data/portfolioData';
 
@@ -102,8 +103,8 @@ export default function Contact() {
             {/* Email Card */}
             <div className="p-5 bg-zinc-50 rounded-2xl border border-zinc-200/80 flex items-center justify-between">
               <div className="flex items-center space-x-3.5">
-                <div className="p-2.5 bg-white text-zinc-900 rounded-xl border border-zinc-200/80">
-                  <Mail className="w-5 h-5 text-[#FF0033]" />
+                <div className="p-2.5 bg-white rounded-xl border border-zinc-200/80 shadow-xs">
+                  <Icon icon="fluent-color:mail-24" className="w-6 h-6" />
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold text-zinc-500 uppercase">Email Address</p>
@@ -136,8 +137,8 @@ export default function Contact() {
             {/* Phone Card */}
             <div className="p-5 bg-zinc-50 rounded-2xl border border-zinc-200/80 flex items-center justify-between">
               <div className="flex items-center space-x-3.5">
-                <div className="p-2.5 bg-white text-zinc-900 rounded-xl border border-zinc-200/80">
-                  <Phone className="w-5 h-5 text-[#FF0033]" />
+                <div className="p-2.5 bg-white rounded-xl border border-zinc-200/80 shadow-xs">
+                  <Icon icon="fluent-color:phone-24" className="w-6 h-6" />
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold text-zinc-500 uppercase">Phone Number</p>

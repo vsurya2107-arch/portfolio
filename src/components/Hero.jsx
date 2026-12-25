@@ -70,8 +70,8 @@ export default function Hero() {
                   <span>Download Resume</span>
                 </a>
 
-                {/* Understated Social Icon Links */}
-                <div className="flex items-center space-x-1 border-l border-zinc-200 pl-3">
+                {/* Social Links */}
+                <div className="flex items-center space-x-2 border-l border-zinc-200 pl-3">
                   <a
                     href={personalData.contact.github}
                     target="_blank"
@@ -88,10 +88,11 @@ export default function Hero() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="GO"
-                    className="p-2 text-zinc-500 hover:text-zinc-950 transition-colors rounded-lg hover:bg-zinc-100"
-                    aria-label="LinkedIn Profile"
+                    className="inline-flex items-center space-x-2 bg-[#0A66C2] hover:bg-[#004182] text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors"
+                    aria-label="Click to view my LinkedIn activity"
                   >
-                    <LinkedinIcon className="w-4 h-4" />
+                    <LinkedinIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="whitespace-nowrap">View My Activity</span>
                   </a>
                 </div>
               </div>
