@@ -1,9 +1,34 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { FolderGit2 } from 'lucide-react';
+import { ArrowRight, FolderGit2 } from 'lucide-react';
 import { secondaryProjects } from '../data/portfolioData';
 
-export default function OtherProjects() {
+export default function OtherProjects({ onSelectProject }) {
+  const [activeMobileIndex, setActiveMobileIndex] = useState(0);
+  const mobileCarouselRef = useRef(null);
+
+  const handleCarouselScroll = () => {
+    const el = mobileCarouselRef.current;
+    if (!el) return;
+    const firstCard = el.firstElementChild;
+    if (!firstCard) return;
+    const cardWidth = firstCard.getBoundingClientRect().width + 16;
+    const index = Math.round(el.scrollLeft / cardWidth);
+    setActiveMobileIndex(Math.min(Math.max(index, 0), secondaryProjects.length - 1));
+  };
+
+  const scrollToMobileCard = (idx) => {
+    const el = mobileCarouselRef.current;
+    if (!el) return;
+    const targetCard = el.children[idx];
+    if (!targetCard) return;
+    el.scrollTo({
+      left: targetCard.offsetLeft - el.offsetLeft,
+      behavior: 'smooth'
+    });
+    setActiveMobileIndex(idx);
+  };
+
   return (
     <section className="py-20 sm:py-28 bg-white border-t border-zinc-200/80 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,7 +41,7 @@ export default function OtherProjects() {
           </span>
         </div>
 
-        <div className="mb-10 sm:mb-12">
+        <div className="mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-zinc-950">
             PROJECT <span className="text-[#FF0033]">ARCHIVE</span>
           </h2>
@@ -25,46 +50,148 @@ export default function OtherProjects() {
           </p>
         </div>
 
-        {/* 6 Archived Repos Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Mobile Snap Carousel (< lg) */}
+        <div className="lg:hidden">
+          <div
+            ref={mobileCarouselRef}
+            onScroll={handleCarouselScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {secondaryProjects.map((project) => (
+              <article
+                key={project.id}
+                onClick={() => onSelectProject?.(project)}
+                className="w-[82vw] sm:w-[58vw] shrink-0 snap-start bg-white rounded-2xl border border-zinc-200/90 p-4 shadow-xs flex flex-col justify-between cursor-pointer"
+              >
+                <div>
+                  <div className="w-full aspect-[16/10] rounded-xl overflow-hidden bg-zinc-100 border border-zinc-200/70 mb-4">
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={`${project.title} preview`}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-zinc-400">
+                        <FolderGit2 className="w-6 h-6" />
+                      </div>
+                    )}
+                  </div>
+
+                  <h3 className="text-base font-bold text-zinc-950 leading-snug">
+                    {project.title}
+                  </h3>
+
+                  <p className="text-sm text-zinc-600 leading-relaxed mt-2 line-clamp-3 font-normal">
+                    {project.description}
+                  </p>
+                </div>
+
+                <div className="mt-5">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectProject?.(project);
+                    }}
+                    className="inline-flex items-center space-x-1.5 bg-[#FF0033] hover:bg-[#D9002B] text-white px-5 py-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>Learn More</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Mobile Progress Bar & Dot Indicators */}
+          <div className="mt-5 flex items-center justify-between">
+            <div className="w-28 h-1 bg-zinc-200 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#FF0033] rounded-full transition-all duration-300"
+                style={{ width: `${((activeMobileIndex + 1) / secondaryProjects.length) * 100}%` }}
+              />
+            </div>
+
+            <div className="flex items-center space-x-1.5">
+              {secondaryProjects.map((project, idx) => {
+                const isActive = idx === activeMobileIndex;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => scrollToMobileCard(idx)}
+                    aria-label={`View ${project.title}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive ? 'w-6 bg-[#FF0033]' : 'w-1.5 bg-zinc-300'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Editorial Grid (lg+) */}
+        <div className="hidden lg:grid lg:grid-cols-3 gap-y-12">
           {secondaryProjects.map((project, idx) => (
-            <motion.div
+            <motion.article
               key={project.id}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="bg-zinc-50 rounded-2xl p-6 border border-zinc-200/80 flex flex-col justify-between"
+              onClick={() => onSelectProject?.(project)}
+              className={`group flex flex-col justify-between cursor-pointer px-6 ${
+                idx % 3 === 0 ? 'pl-0' : ''
+              } ${idx % 3 === 2 ? 'pr-0' : ''} ${
+                idx % 3 !== 2 ? 'border-r border-zinc-200/80' : ''
+              }`}
             >
               <div>
-                {/* Header Icon */}
-                <div className="w-9 h-9 rounded-xl bg-white border border-zinc-200/80 flex items-center justify-center text-zinc-700 mb-4">
-                  <FolderGit2 className="w-4 h-4" />
+                {/* Top Preview Thumbnail */}
+                <div className="w-full aspect-[16/10] rounded-xl overflow-hidden bg-zinc-100 border border-zinc-200/80 mb-5">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={`${project.title} preview`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-zinc-400">
+                      <FolderGit2 className="w-6 h-6" />
+                    </div>
+                  )}
                 </div>
 
-                {/* Title */}
-                <h3 className="text-base font-bold text-zinc-900 mb-2">
+                {/* Bold Title */}
+                <h3 className="text-lg font-bold text-zinc-950 leading-snug group-hover:text-[#FF0033] transition-colors">
                   {project.title}
                 </h3>
 
-                {/* Description */}
-                <p className="text-xs text-zinc-600 leading-relaxed mb-6 font-normal">
+                {/* Concise Summary */}
+                <p className="text-sm text-zinc-600 leading-relaxed mt-2 line-clamp-3 font-normal">
                   {project.description}
                 </p>
               </div>
 
-              {/* Technologies Badges */}
-              <div className="pt-4 border-t border-zinc-200/60 flex flex-wrap gap-1.5">
-                {project.technologies.map((tech, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="text-[11px] font-medium bg-white text-zinc-700 px-2.5 py-1 rounded-md border border-zinc-200/80"
-                  >
-                    {tech}
-                  </span>
-                ))}
+              {/* Learn More Action */}
+              <div className="mt-5 pt-1">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectProject?.(project);
+                  }}
+                  className="inline-flex items-center space-x-1.5 text-sm font-semibold text-[#FF0033] hover:text-[#D9002B] transition-colors cursor-pointer"
+                >
+                  <span>Learn More</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

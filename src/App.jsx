@@ -12,11 +12,56 @@ import Services from './components/Services';
 import ResumeSection from './components/ResumeSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import DetailPage from './components/DetailPage';
+import { mainProjects, secondaryProjects, certificationsData } from './data/portfolioData';
+
+function parseDetailFromHash() {
+  const hash = window.location.hash;
+  const match = hash.match(/^#detail\/(project|archive|certificate)\/(.+)$/);
+  if (!match) return null;
+  const [, type, id] = match;
+  if (type === 'project') {
+    const item = mainProjects.find((p) => p.id === id);
+    return item ? { type, item } : null;
+  }
+  if (type === 'archive') {
+    const item = secondaryProjects.find((p) => p.id === id);
+    return item ? { type, item } : null;
+  }
+  if (type === 'certificate') {
+    const item = certificationsData.find((c) => c.id === id);
+    return item ? { type, item } : null;
+  }
+  return null;
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("hero");
+  const [detailView, setDetailView] = useState(() => parseDetailFromHash());
 
   useEffect(() => {
+    const syncFromHash = () => {
+      const parsed = parseDetailFromHash();
+      setDetailView(parsed);
+      if (!parsed && window.location.hash && !window.location.hash.startsWith('#detail/')) {
+        const targetId = window.location.hash.slice(1);
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      }
+    };
+
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (detailView) return;
     // Section Observer for active navigation highlighting
     const sections = document.querySelectorAll('section[id]');
     
@@ -36,7 +81,21 @@ export default function App() {
     return () => {
       sections.forEach((section) => observer.unobserve(section));
     };
-  }, []);
+  }, [detailView]);
+
+  const openDetail = (type, item) => {
+    window.history.pushState(null, '', `#detail/${type}/${item.id}`);
+    setDetailView({ type, item });
+  };
+
+  const closeDetail = () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.history.replaceState(null, '', '#work');
+      setDetailView(null);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white text-zinc-950 font-sans selection:bg-[#FF0033] selection:text-white relative">
@@ -46,41 +105,51 @@ export default function App() {
       {/* Global Navigation Header */}
       <Navbar activeSection={activeSection} />
 
-      {/* Main Portfolio Sections */}
-      <main>
-        {/* 01. HERO SECTION */}
-        <Hero />
+      {/* Main Content or Dedicated Detail Page */}
+      {detailView ? (
+        <main>
+          <DetailPage
+            type={detailView.type}
+            item={detailView.item}
+            onBack={closeDetail}
+          />
+        </main>
+      ) : (
+        <main>
+          {/* 01. HERO SECTION */}
+          <Hero />
 
-        {/* 02. WHO I AM / ABOUT SECTION */}
-        <About />
+          {/* 02. WHO I AM / ABOUT SECTION */}
+          <About />
 
-        {/* 03. TECHNICAL SKILLS EXPERIENCE */}
-        <Skills />
+          {/* 03. TECHNICAL SKILLS EXPERIENCE */}
+          <Skills />
 
-        {/* 04. SELECTED MAIN PROJECTS SHOWCASE */}
-        <FeaturedProjects />
+          {/* 04. SELECTED MAIN PROJECTS SHOWCASE */}
+          <FeaturedProjects onSelectProject={(p) => openDetail('project', p)} />
 
-        {/* 05. SECONDARY PROJECTS ARCHIVE */}
-        <OtherProjects />
+          {/* 05. SECONDARY PROJECTS ARCHIVE */}
+          <OtherProjects onSelectProject={(p) => openDetail('archive', p)} />
 
-        {/* 06. LEADERSHIP & MENTORING EXPERIENCE */}
-        <Mentoring />
+          {/* 06. LEADERSHIP & MENTORING EXPERIENCE */}
+          <Mentoring />
 
-        {/* 07. CERTIFICATIONS & TECHNICAL ACTIVITIES */}
-        <CertificationsAndActivities />
+          {/* 07. CERTIFICATIONS & TECHNICAL ACTIVITIES */}
+          <CertificationsAndActivities onSelectCert={(c) => openDetail('certificate', c)} />
 
-        {/* 08. TECHNICAL CAPABILITIES / SERVICES */}
-        <Services />
+          {/* 08. TECHNICAL CAPABILITIES / SERVICES */}
+          <Services />
 
-        {/* 09. RESUME SECTION */}
-        <ResumeSection />
+          {/* 09. RESUME SECTION */}
+          <ResumeSection />
 
-        {/* 10. CONTACT SECTION */}
-        <Contact />
+          {/* 10. CONTACT SECTION */}
+          <Contact />
+        </main>
+      )}
 
-        {/* 11. FOOTER */}
-        <Footer />
-      </main>
+      {/* 11. FOOTER */}
+      <Footer />
     </div>
   );
 }
