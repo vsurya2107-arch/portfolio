@@ -29,14 +29,48 @@ export default function Navbar({ activeSection = "hero" }) {
     { name: "CONTACT", href: "#contact", id: "contact" }
   ];
 
+  const handleMobileNavClick = (e, id) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    // Wait briefly for the mobile drawer collapse animation before scrolling
+    setTimeout(() => {
+      const headerOffset = 72;
+      const elementPosition = target.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: Math.max(0, elementPosition - headerOffset),
+        behavior: 'smooth'
+      });
+      window.history.replaceState(null, '', `#${id}`);
+    }, 150);
+  };
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'py-3 bg-white/90 backdrop-blur-md border-b border-zinc-200/80 shadow-xs'
-          : 'py-5 bg-transparent'
-      }`}
-    >
+    <>
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="fixed inset-0 z-30 bg-black/20 backdrop-blur-[1px] md:hidden"
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
+
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+          isScrolled || isMobileMenuOpen
+            ? 'py-3 bg-white/95 backdrop-blur-md border-b border-zinc-200/80 shadow-xs'
+            : 'py-5 bg-transparent'
+        }`}
+      >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end">
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-2">
@@ -82,6 +116,7 @@ export default function Navbar({ activeSection = "hero" }) {
 
         {/* Mobile Menu Toggle Button */}
         <button
+          type="button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="md:hidden p-2.5 text-zinc-900 focus:outline-none rounded-xl hover:bg-zinc-100 cursor-pointer"
           aria-label="Toggle navigation menu"
@@ -98,20 +133,26 @@ export default function Navbar({ activeSection = "hero" }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
             className="md:hidden bg-white border-b border-zinc-200 px-6 py-6 space-y-4 shadow-xl overflow-hidden"
           >
             <div className="flex flex-col space-y-3">
-              {navLinks.map((link) => (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-2 text-sm font-bold text-zinc-800 hover:text-[#FF0033] border-b border-zinc-100"
-                >
-                  <span>{link.name}</span>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-400" />
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => handleMobileNavClick(e, link.id)}
+                    className={`flex items-center justify-between py-2 text-sm font-bold border-b border-zinc-100 transition-colors ${
+                      isActive ? 'text-[#FF0033]' : 'text-zinc-800 hover:text-[#FF0033]'
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    <ArrowUpRight className={`w-4 h-4 ${isActive ? 'text-[#FF0033]' : 'text-zinc-400'}`} />
+                  </a>
+                );
+              })}
               <a
                 href={personalData.assets.resumePdf}
                 target="_blank"
@@ -127,5 +168,6 @@ export default function Navbar({ activeSection = "hero" }) {
         )}
       </AnimatePresence>
     </header>
+    </>
   );
 }

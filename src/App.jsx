@@ -28,7 +28,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.25 }
+      { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
     );
 
     sections.forEach((section) => observer.observe(section));
